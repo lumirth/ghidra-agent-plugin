@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 from typing import Any, Optional, Union
 
-PLUGIN_VERSION = "1.0.3"
+PLUGIN_VERSION = "1.0.4"
 PYGHIDRA_VERSION = "3.1.0"
 MCP_VERSION = "1.29.0"
 

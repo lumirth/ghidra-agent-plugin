@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4 — 2026-08-16
+
+- Give Cursor its own thin MCP config using the `CURSOR_PLUGIN_ROOT` variable implemented by Cursor's marketplace loader.
+- Keep the portable Agent Plugin config separate and standards-compliant with `PLUGIN_ROOT`.
+
 ## 1.0.3 — 2026-08-16
 
 - Pass the launcher as a `${PLUGIN_ROOT}`-expanded argument instead of relying on Cursor to resolve a relative executable against the plugin root.

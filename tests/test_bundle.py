@@ -132,7 +132,7 @@ class BundleTests(unittest.TestCase):
         self.assertEqual(cursor["name"], codex["name"])
         self.assertEqual(cursor["version"], codex["version"])
         self.assertEqual(cursor["skills"], "skills/")
-        self.assertEqual(cursor["mcpServers"], "mcp.json")
+        self.assertEqual(cursor["mcpServers"], ".cursor-plugin/mcp.json")
         self.assertEqual(marketplace["plugins"][0]["name"], codex["name"])
         self.assertEqual(marketplace["plugins"][0]["source"], ".")
         self.assertEqual(
@@ -140,10 +140,18 @@ class BundleTests(unittest.TestCase):
         )
 
         codex_mcp = json.loads((ROOT / ".mcp.json").read_text())["mcpServers"]["ghidra"]
+        cursor_mcp = json.loads((ROOT / ".cursor-plugin" / "mcp.json").read_text())[
+            "mcpServers"
+        ]["ghidra"]
         portable_mcp = json.loads((ROOT / "mcp.json").read_text())["mcpServers"][
             "ghidra"
         ]
         self.assertTrue(codex_mcp["required"])
+        self.assertEqual(cursor_mcp["command"], "python3")
+        self.assertEqual(
+            cursor_mcp["args"],
+            ["${CURSOR_PLUGIN_ROOT}/scripts/ghidra_agent.py", "serve"],
+        )
         self.assertEqual(portable_mcp["type"], "stdio")
         self.assertEqual(portable_mcp["command"], "python3")
         self.assertEqual(

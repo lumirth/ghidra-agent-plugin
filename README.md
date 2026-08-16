@@ -33,7 +33,7 @@ ln -s /absolute/path/to/ghidra-agent-plugin \
   "$HOME/.cursor/plugins/local/ghidra-agent-plugin"
 ```
 
-Reload Cursor, enable the `ghidra` MCP server, and ask it to select a Program. Cursor supplies `PLUGIN_ROOT` and a persistent `PLUGIN_DATA` directory; the launcher uses that writable directory for the locked runtime. The Cursor manifests contain no separate implementation or configuration state.
+Reload Cursor, enable the `ghidra` MCP server, and ask it to select a Program. Cursor's thin MCP adapter resolves the checkout through `CURSOR_PLUGIN_ROOT`; the launcher uses host-provided `PLUGIN_DATA` when available or the normal per-user application-data directory for the locked runtime. The Cursor package contains no separate implementation or mutable configuration state.
 
 ## Cloud agents
 
