@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 — 2026-08-16
+
+- Pass the launcher as a `${PLUGIN_ROOT}`-expanded argument instead of relying on Cursor to resolve a relative executable against the plugin root.
+- Support Python 3.9 for the bootstrap launcher, including the Xcode Python selected by Cursor on macOS; the locked analysis runtime remains Python 3.10+.
+
 ## 1.0.2 — 2026-08-16
 
 - Bind Cursor explicitly to root `mcp.json` and `skills/` so it cannot mistake Codex's `.mcp.json` for its own server configuration.

@@ -3,9 +3,8 @@
   "mcpServers": {
     "ghidra": {
       "type": "stdio",
-      "command": "./scripts/ghidra_agent.py",
-      "args": ["serve"],
-      "cwd": "${PLUGIN_ROOT}"
+      "command": "python3",
+      "args": ["${PLUGIN_ROOT}/scripts/ghidra_agent.py", "serve"]
     }
   }
 }

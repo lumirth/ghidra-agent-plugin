@@ -58,7 +58,7 @@ class BundleTests(unittest.TestCase):
     def test_server_command_uses_host_data_and_locked_uv_runtime(self) -> None:
         with mock.patch.dict(os.environ, self.environment(), clear=True):
             command, environment, _details = launcher.server_command()
-        self.assertEqual(command[0], str(self.uv.resolve()))
+        self.assertEqual(command[0], str(self.uv.absolute()))
         self.assertEqual(
             command[1:6],
             ["run", "--frozen", "--no-dev", "--project", str(ROOT / "runtime")],
@@ -70,6 +70,18 @@ class BundleTests(unittest.TestCase):
             str((self.root / "plugin-data" / "runtime").resolve()),
         )
         self.assertNotIn("GHIDRA_AGENT_PROJECT", environment)
+
+    def test_uv_path_shim_is_not_resolved_to_its_manager(self) -> None:
+        shim = self.root / "shims" / "uv"
+        shim.parent.mkdir()
+        shim.symlink_to(self.uv)
+        environment = self.environment()
+        environment.pop("UV_PATH")
+        with (
+            mock.patch.dict(os.environ, environment, clear=True),
+            mock.patch.object(launcher.shutil, "which", return_value=str(shim)),
+        ):
+            self.assertEqual(launcher.find_uv(), shim.absolute())
 
     def test_source_has_no_installer_or_host_specific_runtime(self) -> None:
         self.assertEqual(
@@ -133,8 +145,12 @@ class BundleTests(unittest.TestCase):
         ]
         self.assertTrue(codex_mcp["required"])
         self.assertEqual(portable_mcp["type"], "stdio")
-        self.assertEqual(portable_mcp["command"], "./scripts/ghidra_agent.py")
-        self.assertEqual(portable_mcp["cwd"], "${PLUGIN_ROOT}")
+        self.assertEqual(portable_mcp["command"], "python3")
+        self.assertEqual(
+            portable_mcp["args"],
+            ["${PLUGIN_ROOT}/scripts/ghidra_agent.py", "serve"],
+        )
+        self.assertNotIn("cwd", portable_mcp)
         self.assertTrue(os.access(SCRIPTS / "ghidra_agent.py", os.X_OK))
 
     def test_skill_and_docs_describe_direct_saved_writes(self) -> None:

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# The bootstrap runs under host Python 3.9 before uv starts the newer runtime.
+# ruff: noqa: UP007, UP045
 """Launch the locked Ghidra MCP runtime without owning plugin installation."""
 
 from __future__ import annotations
@@ -11,9 +13,9 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional, Union
 
-PLUGIN_VERSION = "1.0.2"
+PLUGIN_VERSION = "1.0.3"
 PYGHIDRA_VERSION = "3.1.0"
 MCP_VERSION = "1.29.0"
 
@@ -43,13 +45,15 @@ def data_dir() -> Path:
 def find_uv() -> Path:
     override = os.environ.get("UV_PATH")
     if override:
-        candidate = Path(override).expanduser().resolve()
+        candidate = Path(override).expanduser().absolute()
         if candidate.is_file() and os.access(candidate, os.X_OK):
             return candidate
         raise SetupError(f"UV_PATH is not executable: {candidate}")
     found = shutil.which("uv")
     if found:
-        return Path(found).resolve()
+        # Preserve shims: resolving a mise/asdf symlink changes argv[0] and
+        # launches the version manager itself instead of its `uv` command.
+        return Path(found).absolute()
     candidates = [
         Path.home() / ".local" / "bin" / "uv",
         Path.home() / ".cargo" / "bin" / "uv",
@@ -60,11 +64,11 @@ def find_uv() -> Path:
         candidates = [candidate.with_suffix(".exe") for candidate in candidates]
     for candidate in candidates:
         if candidate.is_file() and os.access(candidate, os.X_OK):
-            return candidate.resolve()
+            return candidate.absolute()
     raise SetupError("uv was not found; install it from https://docs.astral.sh/uv/")
 
 
-def _expand(raw: str | os.PathLike[str]) -> Path:
+def _expand(raw: Union[str, os.PathLike[str]]) -> Path:
     return Path(os.path.expandvars(str(raw))).expanduser().resolve()
 
 
@@ -79,7 +83,7 @@ def is_ghidra_root(path: Path) -> bool:
     )
 
 
-def normalize_ghidra_root(raw: str | os.PathLike[str]) -> Path | None:
+def normalize_ghidra_root(raw: Union[str, os.PathLike[str]]) -> Optional[Path]:
     candidate = _expand(raw)
     for variant in (
         candidate,
@@ -92,7 +96,7 @@ def normalize_ghidra_root(raw: str | os.PathLike[str]) -> Path | None:
     return None
 
 
-def discover_ghidra() -> Path | None:
+def discover_ghidra() -> Optional[Path]:
     candidates: list[Path] = []
     executable = shutil.which("ghidraRun")
     if executable:
@@ -201,7 +205,7 @@ def runtime_versions(environment: dict[str, str]) -> dict[str, str]:
 
 def doctor(args: argparse.Namespace) -> int:
     checks: list[dict[str, Any]] = []
-    environment: dict[str, str] | None = None
+    environment: Optional[dict[str, str]] = None
     try:
         checks.append({"status": "ok", "name": "uv", "detail": str(find_uv())})
     except SetupError as exc:

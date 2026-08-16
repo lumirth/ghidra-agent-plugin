@@ -9,7 +9,7 @@ The private stdio process keeps the PyGhidra JVM warm. Each tool call opens the 
 - Ghidra installed locally; 12.1.2 is the currently validated version.
 - A 64-bit JDK 21, as required by [Ghidra 12.1](https://github.com/NationalSecurityAgency/ghidra/blob/master/GhidraDocs/GettingStarted.md#software).
 - [`uv`](https://docs.astral.sh/uv/) available on `PATH` or through `UV_PATH`.
-- Python 3.10 or newer to run the small launcher. The locked analysis runtime is managed by `uv`.
+- Python 3.9 or newer to run the small launcher. The Python 3.10+ analysis runtime is managed by `uv`.
 
 The launcher discovers common Ghidra installations. Set `GHIDRA_INSTALL_DIR` when discovery is not sufficient. Call `select_program` with an explicit absolute `.gpr` path; the server never chooses a project from ambient configuration.
 
