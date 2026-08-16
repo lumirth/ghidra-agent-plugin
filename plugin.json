@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ghidra-agent-plugin",
+  "description": "Inspect and improve an existing Ghidra Program through a small local MCP interface.",
+  "version": "1.0.0",
+  "author": {
+    "name": "lumirth",
+    "url": "https://github.com/lumirth"
+  },
+  "repository": "https://github.com/lumirth/ghidra-agent-plugin",
+  "license": "MIT"
+}

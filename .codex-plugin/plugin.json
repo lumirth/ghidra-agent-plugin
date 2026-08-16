@@ -1,0 +1,42 @@
+{
+  "name": "ghidra-agent-plugin",
+  "version": "1.0.0",
+  "description": "Inspect and improve an existing Ghidra Program through a small local MCP interface.",
+  "author": {
+    "name": "lumirth",
+    "url": "https://github.com/lumirth"
+  },
+  "homepage": "https://github.com/lumirth/ghidra-agent-plugin",
+  "repository": "https://github.com/lumirth/ghidra-agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ghidra",
+    "reverse-engineering",
+    "firmware",
+    "binary-analysis",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Ghidra",
+    "shortDescription": "Work directly with a Ghidra Program.",
+    "longDescription": "Inspect a local Ghidra Program through native read-only access, then apply coherent saved improvements as short-lived Ghidra transactions.",
+    "developerName": "lumirth",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/lumirth/ghidra-agent-plugin",
+    "defaultPrompt": [
+      "Map this firmware's memory, entry points, and major subsystems.",
+      "Trace this function through callers, data, and side effects.",
+      "Improve this subsystem's names, types, references, and comments."
+    ],
+    "brandColor": "#F5A623",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

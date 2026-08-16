@@ -1,0 +1,10 @@
+interface:
+  display_name: "Ghidra Reverse Engineering"
+  short_description: "Inspect and improve a Ghidra Program"
+  default_prompt: "Use $ghidra-re to investigate this Program and save coherent analysis improvements."
+  brand_color: "#F5A623"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "ghidra"
+      description: "Local Ghidra Program adapter"

@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "ghidra": {
+      "command": "python3",
+      "args": [
+        "scripts/ghidra_agent.py",
+        "serve"
+      ],
+      "cwd": ".",
+      "env_vars": [
+        "GHIDRA_INSTALL_DIR",
+        "GHIDRA_AGENT_DATA_DIR",
+        "PLUGIN_DATA",
+        "UV_PATH",
+        "XDG_DATA_HOME",
+        "LOCALAPPDATA"
+      ],
+      "startup_timeout_sec": 120,
+      "tool_timeout_sec": 300,
+      "required": true
+    }
+  }
+}

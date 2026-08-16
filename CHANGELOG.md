@@ -1,0 +1,9 @@
+# Changelog
+
+## 1.0.0 — 2026-08-16
+
+- Publish one plugin root for Codex and portable Agent Plugin clients including Cursor.
+- Let the host own plugin installation and MCP process lifecycle.
+- Replace the marketplace copier, installer, persistent configuration, and custom venv synchronization with a small launcher and a locked `uv` runtime.
+- Keep Ghidra GUI independence, short-lived native reads, atomic saved writes, explicit Program selection, and the ten-tool surface from the mature 4.1 implementation.
+- Resolve the FastMCP generic settings model before server construction, eliminating its Pydantic settings warning.
