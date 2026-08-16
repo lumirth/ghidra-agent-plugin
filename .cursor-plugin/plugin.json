@@ -1,6 +1,6 @@
 {
   "name": "ghidra-agent-plugin",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Inspect and improve an existing Ghidra Program through a small local MCP interface.",
   "author": {
     "name": "lumirth"
@@ -15,5 +15,7 @@
     "binary-analysis",
     "mcp"
   ],
-  "logo": "assets/icon.png"
+  "logo": "assets/icon.png",
+  "skills": "skills/",
+  "mcpServers": "mcp.json"
 }

@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-PLUGIN_VERSION = "1.0.1"
+PLUGIN_VERSION = "1.0.2"
 PYGHIDRA_VERSION = "3.1.0"
 MCP_VERSION = "1.29.0"
 

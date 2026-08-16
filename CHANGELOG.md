@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — 2026-08-16
+
+- Bind Cursor explicitly to root `mcp.json` and `skills/` so it cannot mistake Codex's `.mcp.json` for its own server configuration.
+
 ## 1.0.1 — 2026-08-16
 
 - Add Cursor's thin plugin and marketplace manifests so both direct local loading and the folder marketplace importer recognize the same plugin root.

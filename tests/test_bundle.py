@@ -119,6 +119,8 @@ class BundleTests(unittest.TestCase):
         self.assertEqual(portable["version"], codex["version"])
         self.assertEqual(cursor["name"], codex["name"])
         self.assertEqual(cursor["version"], codex["version"])
+        self.assertEqual(cursor["skills"], "skills/")
+        self.assertEqual(cursor["mcpServers"], "mcp.json")
         self.assertEqual(marketplace["plugins"][0]["name"], codex["name"])
         self.assertEqual(marketplace["plugins"][0]["source"], ".")
         self.assertEqual(
@@ -132,6 +134,7 @@ class BundleTests(unittest.TestCase):
         self.assertTrue(codex_mcp["required"])
         self.assertEqual(portable_mcp["type"], "stdio")
         self.assertEqual(portable_mcp["command"], "./scripts/ghidra_agent.py")
+        self.assertEqual(portable_mcp["cwd"], "${PLUGIN_ROOT}")
         self.assertTrue(os.access(SCRIPTS / "ghidra_agent.py", os.X_OK))
 
     def test_skill_and_docs_describe_direct_saved_writes(self) -> None:
