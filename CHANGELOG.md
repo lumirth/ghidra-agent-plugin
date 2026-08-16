@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-08-16
+
+- Add Cursor's thin plugin and marketplace manifests so both direct local loading and the folder marketplace importer recognize the same plugin root.
+
 ## 1.0.0 — 2026-08-16
 
 - Publish one plugin root for Codex and portable Agent Plugin clients including Cursor.

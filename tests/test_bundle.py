@@ -109,10 +109,18 @@ class BundleTests(unittest.TestCase):
 
     def test_codex_and_portable_manifests_share_identity(self) -> None:
         codex = json.loads((ROOT / ".codex-plugin" / "plugin.json").read_text())
+        cursor = json.loads((ROOT / ".cursor-plugin" / "plugin.json").read_text())
+        marketplace = json.loads(
+            (ROOT / ".cursor-plugin" / "marketplace.json").read_text()
+        )
         portable = json.loads((ROOT / "plugin.json").read_text())
         self.assertEqual(codex["name"], "ghidra-agent-plugin")
         self.assertEqual(portable["name"], codex["name"])
         self.assertEqual(portable["version"], codex["version"])
+        self.assertEqual(cursor["name"], codex["name"])
+        self.assertEqual(cursor["version"], codex["version"])
+        self.assertEqual(marketplace["plugins"][0]["name"], codex["name"])
+        self.assertEqual(marketplace["plugins"][0]["source"], ".")
         self.assertEqual(
             codex["interface"]["capabilities"], ["Interactive", "Read", "Write"]
         )

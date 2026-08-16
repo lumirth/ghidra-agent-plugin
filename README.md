@@ -21,14 +21,19 @@ For development, validate the checkout and expose it through a local Codex marke
 
 ## Cursor and other Agent Plugin clients
 
-The portable package is described by `plugin.json` and `mcp.json`. Cursor can load the checkout directly during development:
+The portable package is described by `plugin.json` and `mcp.json`. Cursor can load it in either of its local workflows:
+
+- Select this repository in Cursor's local marketplace folder picker. The thin `.cursor-plugin/marketplace.json` entry points back to this same plugin root.
+- Place or copy the checkout at `~/.cursor/plugins/local/ghidra-agent-plugin`, then reload Cursor.
+
+For symlink-based development:
 
 ```sh
 ln -s /absolute/path/to/ghidra-agent-plugin \
   "$HOME/.cursor/plugins/local/ghidra-agent-plugin"
 ```
 
-Reload Cursor, enable the `ghidra` MCP server, and ask it to select a Program. Cursor supplies `PLUGIN_ROOT` and a persistent `PLUGIN_DATA` directory; the launcher uses that writable directory for the locked runtime.
+Reload Cursor, enable the `ghidra` MCP server, and ask it to select a Program. Cursor supplies `PLUGIN_ROOT` and a persistent `PLUGIN_DATA` directory; the launcher uses that writable directory for the locked runtime. The Cursor manifests contain no separate implementation or configuration state.
 
 ## Cloud agents
 

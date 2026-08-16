@@ -1,0 +1,17 @@
+{
+  "name": "ghidra-agent",
+  "owner": {
+    "name": "lumirth"
+  },
+  "metadata": {
+    "description": "Ghidra tooling for coding agents",
+    "version": "1.0.1"
+  },
+  "plugins": [
+    {
+      "name": "ghidra-agent-plugin",
+      "source": ".",
+      "description": "Inspect and improve an existing Ghidra Program through a small local MCP interface."
+    }
+  ]
+}
