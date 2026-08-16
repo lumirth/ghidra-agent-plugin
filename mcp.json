@@ -4,7 +4,11 @@
     "ghidra": {
       "type": "stdio",
       "command": "python3",
-      "args": ["${PLUGIN_ROOT}/scripts/ghidra_agent.py", "serve"]
+      "args": [
+        "-c",
+        "import pathlib,runpy; roots=('${CURSOR_PLUGIN_ROOT}','${PLUGIN_ROOT}'); script=next(pathlib.Path(root)/'scripts/ghidra_agent.py' for root in roots if (pathlib.Path(root)/'scripts/ghidra_agent.py').is_file()); runpy.run_path(str(script),run_name='__main__')",
+        "serve"
+      ]
     }
   }
 }

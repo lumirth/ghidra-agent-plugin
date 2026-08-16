@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5 — 2026-08-16
+
+- Resolve either Cursor's `CURSOR_PLUGIN_ROOT` or the portable Agent Plugin `PLUGIN_ROOT` from the root MCP config, because Cursor chooses root `mcp.json` when both manifests are present.
+- Discover the standard `mise` shim location when Cursor's MCP environment omits user tool shims from `PATH`.
+- Remove the ignored Cursor-specific MCP config.
+
 ## 1.0.4 — 2026-08-16
 
 - Give Cursor its own thin MCP config using the `CURSOR_PLUGIN_ROOT` variable implemented by Cursor's marketplace loader.

@@ -132,7 +132,7 @@ class BundleTests(unittest.TestCase):
         self.assertEqual(cursor["name"], codex["name"])
         self.assertEqual(cursor["version"], codex["version"])
         self.assertEqual(cursor["skills"], "skills/")
-        self.assertEqual(cursor["mcpServers"], ".cursor-plugin/mcp.json")
+        self.assertNotIn("mcpServers", cursor)
         self.assertEqual(marketplace["plugins"][0]["name"], codex["name"])
         self.assertEqual(marketplace["plugins"][0]["source"], ".")
         self.assertEqual(
@@ -140,26 +140,33 @@ class BundleTests(unittest.TestCase):
         )
 
         codex_mcp = json.loads((ROOT / ".mcp.json").read_text())["mcpServers"]["ghidra"]
-        cursor_mcp = json.loads((ROOT / ".cursor-plugin" / "mcp.json").read_text())[
-            "mcpServers"
-        ]["ghidra"]
         portable_mcp = json.loads((ROOT / "mcp.json").read_text())["mcpServers"][
             "ghidra"
         ]
         self.assertTrue(codex_mcp["required"])
-        self.assertEqual(cursor_mcp["command"], "python3")
-        self.assertEqual(
-            cursor_mcp["args"],
-            ["${CURSOR_PLUGIN_ROOT}/scripts/ghidra_agent.py", "serve"],
-        )
         self.assertEqual(portable_mcp["type"], "stdio")
         self.assertEqual(portable_mcp["command"], "python3")
-        self.assertEqual(
-            portable_mcp["args"],
-            ["${PLUGIN_ROOT}/scripts/ghidra_agent.py", "serve"],
-        )
+        self.assertEqual(portable_mcp["args"][0], "-c")
+        self.assertIn("${CURSOR_PLUGIN_ROOT}", portable_mcp["args"][1])
+        self.assertIn("${PLUGIN_ROOT}", portable_mcp["args"][1])
+        self.assertIn("scripts/ghidra_agent.py", portable_mcp["args"][1])
+        self.assertEqual(portable_mcp["args"][2], "serve")
         self.assertNotIn("cwd", portable_mcp)
         self.assertTrue(os.access(SCRIPTS / "ghidra_agent.py", os.X_OK))
+
+    def test_uv_is_found_in_mise_shims_without_path_support(self) -> None:
+        shim = self.root / ".local" / "share" / "mise" / "shims" / "uv"
+        shim.parent.mkdir(parents=True)
+        shim.write_text("#!/bin/sh\n", encoding="utf-8")
+        shim.chmod(shim.stat().st_mode | stat.S_IXUSR)
+        environment = self.environment()
+        environment.pop("UV_PATH")
+        with (
+            mock.patch.dict(os.environ, environment, clear=True),
+            mock.patch.object(launcher.shutil, "which", return_value=None),
+            mock.patch.object(launcher.Path, "home", return_value=self.root),
+        ):
+            self.assertEqual(launcher.find_uv(), shim.absolute())
 
     def test_skill_and_docs_describe_direct_saved_writes(self) -> None:
         skill = (ROOT / "skills" / "ghidra-re" / "SKILL.md").read_text(encoding="utf-8")

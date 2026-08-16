@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 from typing import Any, Optional, Union
 
-PLUGIN_VERSION = "1.0.4"
+PLUGIN_VERSION = "1.0.5"
 PYGHIDRA_VERSION = "3.1.0"
 MCP_VERSION = "1.29.0"
 
@@ -56,6 +56,7 @@ def find_uv() -> Path:
         return Path(found).absolute()
     candidates = [
         Path.home() / ".local" / "bin" / "uv",
+        Path.home() / ".local" / "share" / "mise" / "shims" / "uv",
         Path.home() / ".cargo" / "bin" / "uv",
         Path("/opt/homebrew/bin/uv"),
         Path("/usr/local/bin/uv"),

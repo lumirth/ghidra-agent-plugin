@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "ghidra": {
-      "command": "python3",
-      "args": ["${CURSOR_PLUGIN_ROOT}/scripts/ghidra_agent.py", "serve"]
-    }
-  }
-}
